@@ -1,0 +1,95 @@
+
+<?xml version="1.0"?>
+<sdf version="1.6">
+
+  <model name="camera1">
+    <static>true</static>
+
+    <pose>1.50 3.35 2.00 0 0 0</pose>
+
+    <link name="camera1_link">
+
+      <sensor name="camera1_sensor" type="camera">
+        <always_on>true</always_on>
+        <update_rate>30</update_rate>
+        <visualize>true</visualize>
+
+        <camera>
+          <horizontal_fov>1.0472</horizontal_fov>
+
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+
+          <clip>
+            <near>0.05</near>
+            <far>20.0</far>
+          </clip>
+        </camera>
+
+        <plugin name="camera1_controller"
+                filename="libgazebo_ros_camera.so">
+
+          <robotNamespace>/camera1</robotNamespace>
+          <cameraName>camera1</cameraName>
+          <frameName>camera1_link</frameName>
+
+          <imageTopicName>image_raw</imageTopicName>
+          <cameraInfoTopicName>camera_info</cameraInfoTopicName>
+
+          <updateRate>30.0</updateRate>
+
+        </plugin>
+
+      </sensor>
+    </link>
+  </model>
+
+  <model name="camera2">
+    <static>true</static>
+
+    <pose>4.85 5.70 2.00 0 0 -1.5708</pose>
+
+    <link name="camera2_link">
+
+      <sensor name="camera2_sensor" type="camera">
+        <always_on>true</always_on>
+        <update_rate>30</update_rate>
+        <visualize>true</visualize>
+
+        <camera>
+          <horizontal_fov>1.0472</horizontal_fov>
+
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+
+          <clip>
+            <near>0.05</near>
+            <far>20.0</far>
+          </clip>
+        </camera>
+
+        <plugin name="camera2_controller"
+                filename="libgazebo_ros_camera.so">
+
+          <robotNamespace>/camera2</robotNamespace>
+          <cameraName>camera2</cameraName>
+          <frameName>camera2_link</frameName>
+
+          <imageTopicName>image_raw</imageTopicName>
+          <cameraInfoTopicName>camera_info</cameraInfoTopicName>
+
+          <updateRate>30.0</updateRate>
+
+        </plugin>
+
+      </sensor>
+    </link>
+  </model>
+
+</sdf>

@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<launch>
+
+    <!-- Processamento HSV e threshold da camera 1 -->
+    <node pkg="lar_gazebo"
+          type="threshold_camera1.py"
+          name="threshold_camera1"
+          output="screen"/>
+
+    <!-- Processamento HSV e threshold da camera 2 -->
+    <node pkg="lar_gazebo"
+          type="threshold_camera2.py"
+          name="threshold_camera2"
+          output="screen"/>
+
+    <!-- Posicao global da esfera -->
+    <node pkg="lar_gazebo"
+          type="posicao_esfera.py"
+          name="publicador_posicao_esfera"
+          output="screen"/>
+
+          <!-- Deteccao do centro da esfera nas duas cameras -->
+	<node pkg="lar_gazebo"
+      type="detecta_esfera.py"
+      name="detecta_esfera"
+      output="screen"/>
+
+</launch>

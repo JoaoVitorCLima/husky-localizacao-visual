@@ -1,0 +1,96 @@
+
+<robot name="husky_marker">
+
+  <!-- Odometria de referencia do Gazebo -->
+  <gazebo>
+    <plugin name="p3d_base_controller"
+            filename="libgazebo_ros_p3d.so">
+
+      <alwaysOn>true</alwaysOn>
+      <updateRate>30.0</updateRate>
+      <bodyName>base_link</bodyName>
+      <topicName>gazebo_ground_truth/odom</topicName>
+      <gaussianNoise>0.0</gaussianNoise>
+      <frameName>map</frameName>
+      <xyzOffset>-4.65 -3.0 -0.192</xyzOffset>
+      <rpyOffset>0 0 0</rpyOffset>
+
+    </plugin>
+  </gazebo>
+
+  <!-- Haste vertical -->
+  <link name="marker_rod_link">
+
+    <inertial>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <mass value="0.15"/>
+      <inertia ixx="0.0012" ixy="0" ixz="0"
+               iyy="0.0012" iyz="0"
+               izz="0.00002"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.01" length="0.30"/>
+      </geometry>
+      <material name="rod_black">
+        <color rgba="0.15 0.15 0.15 1"/>
+      </material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.01" length="0.30"/>
+      </geometry>
+    </collision>
+
+  </link>
+
+  <joint name="marker_rod_joint" type="fixed">
+    <parent link="top_plate_link"/>
+    <child link="marker_rod_link"/>
+    <origin xyz="0 0 0.00635" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Esfera verde de 8 cm de diametro -->
+  <link name="marker_sphere_link">
+
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.10"/>
+      <inertia ixx="0.000064" ixy="0" ixz="0"
+               iyy="0.000064" iyz="0"
+               izz="0.000064"/>
+    </inertial>
+
+    <visual>
+      <geometry>
+        <sphere radius="0.04"/>
+      </geometry>
+      <material name="marker_green">
+        <color rgba="0.0 0.0 1.0 1.0"/>
+      </material>
+    </visual>
+
+    <collision>
+      <geometry>
+        <sphere radius="0.04"/>
+      </geometry>
+    </collision>
+
+  </link>
+
+  <joint name="marker_sphere_joint" type="fixed">
+    <parent link="marker_rod_link"/>
+    <child link="marker_sphere_link"/>
+    <origin xyz="0 0 0.34" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Material verde no Gazebo -->
+<gazebo reference="marker_sphere_link">
+    <material>Gazebo/Blue</material>
+</gazebo>
+
+</robot>
