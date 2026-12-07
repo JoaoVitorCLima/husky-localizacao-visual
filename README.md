@@ -2,6 +2,10 @@
 
 Projeto da disciplina Visão Robótica da UFBA, desenvolvido por **Antonio M. M. Neto** e **João Vitor C. Lima**. O experimento foi montado no Gazebo, em um modelo do Laboratório de Robótica da UFBA, com duas câmeras fixas voltadas para a área de circulação do Husky.
 
+## Demonstração
+
+[Assistir à demonstração no Gazebo (WebM)](doc/videos/demonstracao-husky.webm)
+
 ## Como funciona
 
 1. Cada câmera publica sua imagem no ROS. O OpenCV converte a imagem para HSV e separa a esfera azul montada na haste do robô.
